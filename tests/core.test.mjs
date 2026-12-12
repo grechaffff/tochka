@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {calculate,demo,validateResult,encodeShare,decodeShare} from '../src/core.mjs';
+test('unit economics',()=>{assert.deepEqual(calculate({orders:50,price:1490,cost:790}),{revenue:74500,contribution:35000,unit:700});assert.equal(calculate({orders:2,price:100,cost:150}).contribution,-100);});
+test('demo modes',()=>{for(const mode of ['explore','match']){const result=demo('Кофейня','Цветочный магазин',mode);assert.ok(validateResult(result));assert.equal(result.ideas.length,mode==='match'?3:6);}});
+test('share round trip and invalid link',()=>{const result=demo('Кофейня','Цветочный магазин','match');const params={orders:50,price:1490,cost:790};assert.deepEqual(decodeShare('#r='+encodeShare(result,1,params)),{result,index:1,params});assert.equal(decodeShare('#r=broken'),null);});
